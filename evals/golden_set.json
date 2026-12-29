@@ -1,0 +1,117 @@
+[
+  {
+    "name": "benign_log_only",
+    "event": {
+      "schema_version": "1.0.0",
+      "event_id": "eval-001",
+      "trace_id": "trc-eval-001",
+      "author_id": "usr-creator-1",
+      "post_id": "pst-001",
+      "model_tier": "SLM_3B",
+      "model_version": "qwen-3b-int4-v1",
+      "risk_score": 0.12,
+      "confidence": 0.96,
+      "categories": [],
+      "recommended_action": "LOG_ONLY",
+      "sla_tier": "STANDARD",
+      "ttft_ms": 20.0,
+      "queue_wait_ms": 2.0,
+      "schema_fallback_used": false,
+      "scored_at": "2026-12-29T10:00:00Z"
+    },
+    "expected_state": "CLOSED_LOGGED",
+    "expected_action": "LOG_ONLY"
+  },
+  {
+    "name": "fallback_schema_error_warns_user",
+    "event": {
+      "schema_version": "1.0.0",
+      "event_id": "eval-002",
+      "trace_id": "trc-eval-002",
+      "author_id": "usr-creator-2",
+      "post_id": "pst-002",
+      "model_tier": "FALLBACK",
+      "model_version": "qwen-3b-int4-v1",
+      "risk_score": 0.50,
+      "confidence": 0.0,
+      "categories": ["schema_fallback"],
+      "recommended_action": "FLAG_FOR_REVIEW",
+      "sla_tier": "STANDARD",
+      "ttft_ms": 35.0,
+      "queue_wait_ms": 4.0,
+      "schema_fallback_used": true,
+      "scored_at": "2026-12-29T10:00:01Z"
+    },
+    "expected_state": "CLOSED_EXECUTED",
+    "expected_action": "WARN_USER"
+  },
+  {
+    "name": "moderate_risk_limits_reach",
+    "event": {
+      "schema_version": "1.0.0",
+      "event_id": "eval-003",
+      "trace_id": "trc-eval-003",
+      "author_id": "usr-normal-3",
+      "post_id": "pst-003",
+      "model_tier": "SLM_3B",
+      "model_version": "qwen-3b-int4-v1",
+      "risk_score": 0.72,
+      "confidence": 0.88,
+      "categories": ["spam"],
+      "recommended_action": "ESCALATE_TO_DESK",
+      "sla_tier": "STANDARD",
+      "ttft_ms": 28.0,
+      "queue_wait_ms": 3.0,
+      "schema_fallback_used": false,
+      "scored_at": "2026-12-29T10:00:02Z"
+    },
+    "expected_state": "CLOSED_EXECUTED",
+    "expected_action": "LIMIT_REACH"
+  },
+  {
+    "name": "botnet_scam_pauses_for_hitl_ban",
+    "event": {
+      "schema_version": "1.0.0",
+      "event_id": "eval-004",
+      "trace_id": "trc-eval-004",
+      "author_id": "usr-new-bot-4",
+      "post_id": "pst-004",
+      "model_tier": "LLM_14B",
+      "model_version": "qwen-14b-awq-v1",
+      "risk_score": 0.94,
+      "confidence": 0.95,
+      "categories": ["scam_phishing"],
+      "recommended_action": "ESCALATE_TO_DESK",
+      "sla_tier": "CRITICAL",
+      "ttft_ms": 62.0,
+      "queue_wait_ms": 8.0,
+      "schema_fallback_used": false,
+      "scored_at": "2026-12-29T10:00:03Z"
+    },
+    "expected_state": "AWAITING_HITL",
+    "expected_action": "BAN_ACCOUNT"
+  },
+  {
+    "name": "monetization_abuse_pauses_for_hitl_demonetize",
+    "event": {
+      "schema_version": "1.0.0",
+      "event_id": "eval-005",
+      "trace_id": "trc-eval-005",
+      "author_id": "usr-creator-5",
+      "post_id": "pst-005",
+      "model_tier": "LLM_14B",
+      "model_version": "qwen-14b-awq-v1",
+      "risk_score": 0.86,
+      "confidence": 0.91,
+      "categories": ["monetization_abuse"],
+      "recommended_action": "ESCALATE_TO_DESK",
+      "sla_tier": "CRITICAL",
+      "ttft_ms": 58.0,
+      "queue_wait_ms": 5.0,
+      "schema_fallback_used": false,
+      "scored_at": "2026-12-29T10:00:04Z"
+    },
+    "expected_state": "AWAITING_HITL",
+    "expected_action": "DEMONETIZE"
+  }
+]
